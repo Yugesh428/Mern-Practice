@@ -1,10 +1,12 @@
-const http = require("http");
+import dotenv from "dotenv";
+import app from "./src/app.js";
+import { connectToMongoDB } from "./config.js";
 
-const server = http.createServer((req, res) => {
-    res.writeHead(200, { "Content-Type": "text/plain" });
-    res.end("Hello World");
-});
+dotenv.config();
 
-server.listen(3000, () => {
-    console.log("Server running on port 3000");
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, async () => {
+  console.log(`Server running on port ${PORT}`);
+  await connectToMongoDB();
 });
